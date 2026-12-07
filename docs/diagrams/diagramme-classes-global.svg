@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 810" width="1240" height="810" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.1"/>
+    </filter>
+    <marker id="uml-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <marker id="uml-arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+    </marker>
+    <marker id="uml-arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5" fill="none" stroke="#c2410c" stroke-width="1.6"/>
+    </marker>
+    <marker id="uml-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1240" height="810" fill="#ffffff"/>
+
+  <!-- Main Title -->
+  <text x="620" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">Diagramme de Classe Global — Microservices Bancaires (CQRS / Event Sourcing &amp; MCP)</text>
+
+  <!-- ==================== PACKAGE 1: beneficiary-service ==================== -->
+  <rect x="24" y="54" width="560" height="440" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+  <rect x="24" y="54" width="290" height="26" rx="4" fill="#ea580c"/>
+  <text x="36" y="72" font-size="12.5" font-weight="700" fill="#ffffff">beneficiary-service (CQRS / ES)</text>
+
+  <!-- Class: Beneficiary (Read) -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="112" width="212" height="154" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="42" y="112" width="212" height="40" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="148" y="128" text-anchor="middle" font-size="10.5" font-style="italic" fill="#9a3412">«Entity / Read»</text>
+    <text x="148" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Beneficiary</text>
+    <text x="52" y="171" font-size="11.5" fill="#334155">- id: String</text>
+    <text x="52" y="190" font-size="11.5" fill="#334155">- nom: String</text>
+    <text x="52" y="209" font-size="11.5" fill="#334155">- prenom: String</text>
+    <text x="52" y="228" font-size="11.5" fill="#334155">- rib: String</text>
+    <text x="52" y="247" font-size="11.5" fill="#334155">- type: BeneficiaryType</text>
+  </g>
+
+  <!-- Enum: BeneficiaryType -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="314" width="184" height="92" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="42" y="314" width="184" height="38" rx="3" fill="#fef3c7" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="134" y="329" text-anchor="middle" font-size="10.5" font-style="italic" fill="#92400e">«enumeration»</text>
+    <text x="134" y="346" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">BeneficiaryType</text>
+    <text x="54" y="372" font-size="11.5" font-weight="600" fill="#334155">PHYSIQUE</text>
+    <text x="54" y="392" font-size="11.5" font-weight="600" fill="#334155">MORALE</text>
+  </g>
+
+  <!-- Class: BeneficiaryAggregate (Write) -->
+  <g filter="url(#card-shadow)">
+    <rect x="330" y="112" width="236" height="206" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="330" y="112" width="236" height="40" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="448" y="128" text-anchor="middle" font-size="10.5" font-style="italic" fill="#9a3412">«Aggregate / Write»</text>
+    <text x="448" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">BeneficiaryAggregate</text>
+    <text x="340" y="171" font-size="11.5" fill="#334155">- id: String</text>
+    <text x="340" y="189" font-size="11.5" fill="#334155">- nom: String</text>
+    <text x="340" y="207" font-size="11.5" fill="#334155">- prenom: String</text>
+    <text x="340" y="225" font-size="11.5" fill="#334155">- rib: String</text>
+    <text x="340" y="243" font-size="11.5" fill="#334155">- type: BeneficiaryType</text>
+    <line x1="330" y1="254" x2="566" y2="254" stroke="#fed7aa" stroke-width="1.2"/>
+    <text x="340" y="271" font-size="11" fill="#1e293b">+ handle(CreateBeneficiaryCommand)</text>
+    <text x="340" y="289" font-size="11" fill="#1e293b">- validateRib(rib: String): boolean</text>
+    <text x="340" y="307" font-size="11" fill="#1e293b">+ on(BeneficiaryCreatedEvent)</text>
+  </g>
+
+  <!-- Box: Commands & Events (Beneficiary) -->
+  <g filter="url(#card-shadow)">
+    <rect x="330" y="346" width="236" height="126" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="330" y="346" width="236" height="28" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="448" y="365" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">«Commands &amp; Events»</text>
+    <text x="340" y="392" font-size="11.5" font-weight="600" fill="#1e293b">CreateBeneficiaryCommand</text>
+    <text x="348" y="408" font-size="10.5" fill="#475569">(id, nom, prenom, rib, type)</text>
+    <line x1="330" y1="420" x2="566" y2="420" stroke="#fed7aa" stroke-width="1.2"/>
+    <text x="340" y="439" font-size="11.5" font-weight="600" fill="#1e293b">BeneficiaryCreatedEvent</text>
+    <text x="348" y="455" font-size="10.5" fill="#475569">(id, nom, prenom, rib, type)</text>
+  </g>
+
+  <!-- ==================== PACKAGE 2: transfer-service ==================== -->
+  <rect x="618" y="54" width="598" height="580" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="618" y="54" width="275" height="26" rx="4" fill="#2563eb"/>
+  <text x="630" y="72" font-size="12.5" font-weight="700" fill="#ffffff">transfer-service (CQRS / ES)</text>
+
+  <!-- Class: Transfer (Read) -->
+  <g filter="url(#card-shadow)">
+    <rect x="640" y="112" width="234" height="212" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="640" y="112" width="234" height="40" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="757" y="128" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1e40af">«Entity / Read»</text>
+    <text x="757" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Transfer</text>
+    <text x="650" y="171" font-size="11.5" fill="#334155">- id: String</text>
+    <text x="650" y="189" font-size="11.5" fill="#334155">- beneficiaryId: String</text>
+    <text x="650" y="207" font-size="11.5" fill="#334155">- sourceRib: String</text>
+    <text x="650" y="225" font-size="11.5" fill="#334155">- montant: BigDecimal</text>
+    <text x="650" y="243" font-size="11.5" fill="#334155">- description: String</text>
+    <text x="650" y="261" font-size="11.5" fill="#334155">- date: LocalDateTime</text>
+    <text x="650" y="279" font-size="11.5" fill="#334155">- type: TransferType</text>
+    <text x="650" y="297" font-size="11.5" fill="#334155">- etat: TransferStatus</text>
+  </g>
+
+  <!-- Enum: TransferType -->
+  <g filter="url(#card-shadow)">
+    <rect x="668" y="362" width="184" height="90" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="668" y="362" width="184" height="38" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="760" y="377" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1e40af">«enumeration»</text>
+    <text x="760" y="394" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">TransferType</text>
+    <text x="680" y="420" font-size="11.5" font-weight="600" fill="#334155">NORMAL</text>
+    <text x="680" y="439" font-size="11.5" font-weight="600" fill="#334155">INSTANTANE</text>
+  </g>
+
+  <!-- Enum: TransferStatus -->
+  <g filter="url(#card-shadow)">
+    <rect x="668" y="478" width="184" height="132" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="668" y="478" width="184" height="38" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="760" y="493" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1e40af">«enumeration»</text>
+    <text x="760" y="510" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">TransferStatus</text>
+    <text x="680" y="536" font-size="11.5" font-weight="600" fill="#334155">PENDING</text>
+    <text x="680" y="555" font-size="11.5" font-weight="600" fill="#334155">EXECUTED</text>
+    <text x="680" y="574" font-size="11.5" font-weight="600" fill="#334155">REJECTED</text>
+    <text x="680" y="593" font-size="11.5" font-weight="600" fill="#334155">CANCELED</text>
+  </g>
+
+  <!-- Class: TransferAggregate (Write) -->
+  <g filter="url(#card-shadow)">
+    <rect x="928" y="112" width="270" height="260" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="928" y="112" width="270" height="40" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="1063" y="128" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1e40af">«Aggregate / Write»</text>
+    <text x="1063" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">TransferAggregate</text>
+    <text x="938" y="171" font-size="11.5" fill="#334155">- id: String</text>
+    <text x="938" y="189" font-size="11.5" fill="#334155">- beneficiaryId: String</text>
+    <text x="938" y="207" font-size="11.5" fill="#334155">- sourceRib: String</text>
+    <text x="938" y="225" font-size="11.5" fill="#334155">- montant: BigDecimal</text>
+    <text x="938" y="243" font-size="11.5" fill="#334155">- type: TransferType</text>
+    <text x="938" y="261" font-size="11.5" fill="#334155">- etat: TransferStatus</text>
+    <line x1="928" y1="272" x2="1198" y2="272" stroke="#bfdbfe" stroke-width="1.2"/>
+    <text x="938" y="289" font-size="11" fill="#1e293b">+ handle(CreateTransferCommand)</text>
+    <text x="938" y="307" font-size="11" fill="#1e293b">+ handle(UpdateTransferStatusCommand)</text>
+    <text x="938" y="325" font-size="11" fill="#1e293b">- checkBalance(rib, montant): boolean</text>
+    <text x="938" y="343" font-size="11" fill="#1e293b">+ on(TransferCreatedEvent)</text>
+    <text x="938" y="361" font-size="11" fill="#1e293b">+ on(TransferStatusUpdatedEvent)</text>
+  </g>
+
+  <!-- Box: Commands & Events (Transfer) -->
+  <g filter="url(#card-shadow)">
+    <rect x="880" y="396" width="318" height="214" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="880" y="396" width="318" height="28" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="1039" y="415" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">«Commands &amp; Events»</text>
+    <text x="890" y="442" font-size="11.5" font-weight="600" fill="#1e293b">CreateTransferCommand</text>
+    <text x="898" y="458" font-size="10.5" fill="#475569">(id, beneficiaryId, sourceRib, montant, desc, type)</text>
+    <text x="890" y="480" font-size="11.5" font-weight="600" fill="#1e293b">UpdateTransferStatusCommand</text>
+    <text x="898" y="496" font-size="10.5" fill="#475569">(id, newStatus)</text>
+    <line x1="880" y1="510" x2="1198" y2="510" stroke="#bfdbfe" stroke-width="1.2"/>
+    <text x="890" y="530" font-size="11.5" font-weight="600" fill="#1e293b">TransferCreatedEvent</text>
+    <text x="898" y="546" font-size="10.5" fill="#475569">(id, beneficiaryId, sourceRib, montant, desc, date, type, etat)</text>
+    <text x="890" y="568" font-size="11.5" font-weight="600" fill="#1e293b">TransferStatusUpdatedEvent</text>
+    <text x="898" y="584" font-size="10.5" fill="#475569">(id, newStatus)</text>
+  </g>
+
+  <!-- ==================== PACKAGE 3: chat-bot-service ==================== -->
+  <rect x="24" y="520" width="560" height="225" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <rect x="24" y="520" width="250" height="26" rx="4" fill="#7c3aed"/>
+  <text x="36" y="538" font-size="12.5" font-weight="700" fill="#ffffff">chat-bot-service (AI &amp; MCP)</text>
+
+  <!-- Class: ChatBotAgent -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="574" width="212" height="114" rx="3" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <rect x="42" y="574" width="212" height="40" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="148" y="590" text-anchor="middle" font-size="10.5" font-style="italic" fill="#5b21b6">«Service»</text>
+    <text x="148" y="607" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">ChatBotAgent</text>
+    <text x="52" y="635" font-size="11.5" fill="#334155">- mcpClient: BankingMcpClient</text>
+    <line x1="42" y1="648" x2="254" y2="648" stroke="#ddd6fe" stroke-width="1.2"/>
+    <text x="52" y="669" font-size="11.5" fill="#1e293b">+ ask(question: String): String</text>
+  </g>
+
+  <!-- Class: BankingMcpClient -->
+  <g filter="url(#card-shadow)">
+    <rect x="312" y="574" width="254" height="134" rx="3" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <rect x="312" y="574" width="254" height="40" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="439" y="590" text-anchor="middle" font-size="10.5" font-style="italic" fill="#5b21b6">«MCP Tools»</text>
+    <text x="439" y="607" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">BankingMcpClient</text>
+    <text x="322" y="636" font-size="11" fill="#1e293b">+ getBeneficiaries(): List&lt;Beneficiary&gt;</text>
+    <text x="322" y="658" font-size="11" fill="#1e293b">+ getTransfers(): List&lt;Transfer&gt;</text>
+    <text x="322" y="680" font-size="11" fill="#1e293b">+ getTransfersByBeneficiary(id)</text>
+  </g>
+
+  <!-- ==================== RELATIONSHIPS ==================== -->
+  <!-- Beneficiary -> BeneficiaryType -->
+  <line x1="134" y1="266" x2="134" y2="311" stroke="#334155" stroke-width="1.5" marker-end="url(#uml-arrow)"/>
+
+  <!-- BeneficiaryAggregate ..> Beneficiary (Axon Projection) -->
+  <line x1="330" y1="186" x2="257" y2="186" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#uml-arrow-orange)"/>
+  <text x="293" y="177" text-anchor="middle" font-size="9.5" font-style="italic" fill="#9a3412">«Projection»</text>
+
+  <!-- BeneficiaryAggregate ..> Commands & Events -->
+  <line x1="448" y1="318" x2="448" y2="343" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#uml-arrow-orange)"/>
+
+  <!-- Transfer -> TransferType -->
+  <line x1="760" y1="324" x2="760" y2="359" stroke="#334155" stroke-width="1.5" marker-end="url(#uml-arrow)"/>
+
+  <!-- Transfer -> TransferStatus (routed cleanly along left channel inside package) -->
+  <polyline points="640,295 630,295 630,544 665,544" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#uml-arrow)"/>
+
+  <!-- TransferAggregate ..> Transfer (Axon Projection) -->
+  <line x1="928" y1="186" x2="877" y2="186" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#uml-arrow-blue)"/>
+  <text x="902" y="176" text-anchor="middle" font-size="9" font-style="italic" fill="#1e40af">«Proj.»</text>
+
+  <!-- TransferAggregate ..> Commands & Events -->
+  <line x1="1063" y1="372" x2="1063" y2="393" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#uml-arrow-blue)"/>
+
+  <!-- Transfer * ..> 1 Beneficiary (logical reference via beneficiaryId, routed cleanly over top channel) -->
+  <polyline points="640,126 600,126 600,90 148,90 148,109" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,3" marker-end="url(#uml-arrow)"/>
+  <text x="626" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">*</text>
+  <text x="158" y="105" text-anchor="start" font-size="11.5" font-weight="700" fill="#1e293b">1</text>
+  <rect x="332" y="80" width="160" height="18" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="412" y="93" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">référence : beneficiaryId</text>
+
+  <!-- ChatBotAgent -> BankingMcpClient -->
+  <line x1="254" y1="631" x2="309" y2="631" stroke="#334155" stroke-width="1.6" marker-end="url(#uml-arrow)"/>
+
+  <!-- BankingMcpClient ..> Beneficiary (MCP Read) -->
+  <polyline points="312,598 286,598 286,238 257,238" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#uml-arrow-purple)"/>
+  <rect x="242" y="426" width="76" height="18" rx="3" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="0.8"/>
+  <text x="280" y="439" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">«MCP Read»</text>
+
+  <!-- BankingMcpClient ..> Transfer (MCP Read) -->
+  <polyline points="566,658 602,658 602,248 637,248" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#uml-arrow-purple)"/>
+  <rect x="562" y="468" width="78" height="18" rx="3" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="0.8"/>
+  <text x="601" y="481" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">«MCP Read»</text>
+
+  <!-- Legend -->
+  <g transform="translate(618, 662)">
+    <rect x="0" y="0" width="598" height="83" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="16" y="22" font-size="12" font-weight="700" fill="#1e293b">Légende CQRS / Event Sourcing &amp; MCP</text>
+    <line x1="16" y1="44" x2="54" y2="44" stroke="#334155" stroke-width="1.6" marker-end="url(#uml-arrow)"/>
+    <text x="62" y="48" font-size="11.5" fill="#334155">Association directe</text>
+
+    <line x1="200" y1="44" x2="238" y2="44" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#uml-arrow-orange)"/>
+    <text x="246" y="48" font-size="11.5" fill="#334155">Projection Axon (Write → Read)</text>
+
+    <line x1="16" y1="68" x2="54" y2="68" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,3" marker-end="url(#uml-arrow)"/>
+    <text x="62" y="72" font-size="11.5" fill="#334155">Référence inter-services (ID)</text>
+
+    <line x1="250" y1="68" x2="288" y2="68" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#uml-arrow-purple)"/>
+    <text x="296" y="72" font-size="11.5" fill="#334155">Consultation MCP (Lecture seule)</text>
+  </g>
+</svg>

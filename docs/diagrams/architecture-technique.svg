@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e66a2c"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b66b0"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="690" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="560" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Architecture Technique — Systèmes Distribués Agentiques</text>
+
+  <!-- Column 1: Web / Mobile UI -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="75" width="96" height="520" rx="4" fill="#f3f4f6" stroke="#e66a2c" stroke-width="2"/>
+    <text x="84" y="325" text-anchor="middle" font-size="15" font-weight="700" fill="#374151">Web / Mobile</text>
+    <text x="84" y="347" text-anchor="middle" font-size="15" font-weight="700" fill="#374151">UI (React)</text>
+  </g>
+
+  <!-- Column 2: Technical Services (Green Hexagons) -->
+  <!-- Discovery Service (Eureka) cx=290, cy=125 -->
+  <g filter="url(#shadow)">
+    <polygon points="212,125 251,73 329,73 368,125 329,177 251,177" fill="#6db33f" stroke="#5a9932" stroke-width="1.5"/>
+    <text x="290" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Discovery</text>
+    <text x="290" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Service</text>
+    <text x="290" y="155" text-anchor="middle" font-size="11" fill="#ecfdf5">(Eureka Server)</text>
+  </g>
+
+  <!-- API Gateway cx=290, cy=265 -->
+  <g filter="url(#shadow)">
+    <polygon points="212,265 251,213 329,213 368,265 329,317 251,317" fill="#6db33f" stroke="#5a9932" stroke-width="1.5"/>
+    <text x="290" y="259" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">API Gateway</text>
+    <text x="290" y="278" text-anchor="middle" font-size="11" fill="#ecfdf5">(Spring Cloud</text>
+    <text x="290" y="292" text-anchor="middle" font-size="11" fill="#ecfdf5">Gateway)</text>
+  </g>
+
+  <!-- Config Service cx=290, cy=405 -->
+  <g filter="url(#shadow)">
+    <polygon points="212,405 251,353 329,353 368,405 329,457 251,457" fill="#6db33f" stroke="#5a9932" stroke-width="1.5"/>
+    <text x="290" y="399" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Config Service</text>
+    <text x="290" y="418" text-anchor="middle" font-size="11" fill="#ecfdf5">(Spring Cloud</text>
+    <text x="290" y="432" text-anchor="middle" font-size="11" fill="#ecfdf5">Config)</text>
+  </g>
+
+  <!-- Keycloak / OAuth2 cx=290, cy=545 -->
+  <g filter="url(#shadow)">
+    <polygon points="212,545 251,493 329,493 368,545 329,597 251,597" fill="#6db33f" stroke="#5a9932" stroke-width="1.5"/>
+    <text x="290" y="538" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Keycloak /</text>
+    <text x="290" y="556" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">OAuth2</text>
+    <text x="290" y="574" text-anchor="middle" font-size="11" fill="#ecfdf5">(Sécurité OIDC)</text>
+  </g>
+
+  <!-- Column 3: Functional Microservices (Orange Hexagons) -->
+  <!-- Beneficiary Service cx=595, cy=155 -->
+  <g filter="url(#shadow)">
+    <polygon points="502,155 548,90 642,90 688,155 642,220 548,220" fill="#e66a2c" stroke="#c8561e" stroke-width="1.5"/>
+    <text x="595" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Beneficiary</text>
+    <text x="595" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Service</text>
+    <text x="595" y="163" text-anchor="middle" font-size="10.5" fill="#fff7ed">CQRS / Event Sourcing</text>
+    <!-- Small white DB cylinder -->
+    <path d="M 573,178 L 573,200 A 22,5.5 0 0,0 617,200 L 617,178 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+    <ellipse cx="595" cy="178" rx="22" ry="5.5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+    <text x="595" y="197" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f2937">H2 / PG</text>
+  </g>
+
+  <!-- Transfer Service cx=595, cy=335 -->
+  <g filter="url(#shadow)">
+    <polygon points="502,335 548,270 642,270 688,335 642,400 548,400" fill="#e66a2c" stroke="#c8561e" stroke-width="1.5"/>
+    <text x="595" y="308" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Transfer</text>
+    <text x="595" y="326" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Service</text>
+    <text x="595" y="343" text-anchor="middle" font-size="10.5" fill="#fff7ed">CQRS / Event Sourcing</text>
+    <!-- Small white DB cylinder -->
+    <path d="M 573,358 L 573,380 A 22,5.5 0 0,0 617,380 L 617,358 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+    <ellipse cx="595" cy="358" rx="22" ry="5.5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.4"/>
+    <text x="595" y="377" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f2937">H2 / PG</text>
+  </g>
+
+  <!-- Chat-Bot Service cx=595, cy=515 -->
+  <g filter="url(#shadow)">
+    <polygon points="502,515 548,450 642,450 688,515 642,580 548,580" fill="#e66a2c" stroke="#c8561e" stroke-width="1.5"/>
+    <text x="595" y="502" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Chat-Bot</text>
+    <text x="595" y="520" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Service</text>
+    <text x="595" y="541" text-anchor="middle" font-size="11" fill="#fff7ed">(AI Agent / MCP)</text>
+  </g>
+
+  <!-- Column 4: Axon Server (Event Bus + Event Store Cylinder) -->
+  <g filter="url(#shadow)">
+    <!-- Event Store Base Cylinder -->
+    <path d="M 885,485 L 885,575 A 85,18 0 0,0 1055,575 L 1055,485 Z" fill="#4670c7" stroke="#2f5299" stroke-width="1.5"/>
+    <ellipse cx="970" cy="485" rx="85" ry="18" fill="#5e87dc" stroke="#2f5299" stroke-width="1.5"/>
+    <text x="970" y="535" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Event Store</text>
+    <text x="970" y="553" text-anchor="middle" font-size="11" fill="#e0e7ff">(Axon Server)</text>
+
+    <!-- Event Bus Tall Vertical Cylinder -->
+    <path d="M 915,100 L 915,478 A 55,14 0 0,0 1025,478 L 1025,100 Z" fill="#5b82d6" stroke="#2f5299" stroke-width="1.5"/>
+    <ellipse cx="970" cy="100" rx="55" ry="14" fill="#7aa0ea" stroke="#2f5299" stroke-width="1.5"/>
+    <text x="970" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" transform="rotate(-90 970 290)">AXON Event Bus (gRPC)</text>
+  </g>
+
+  <!-- Connections: Solid Orange (REST & Events) -->
+  <!-- UI -> API Gateway -->
+  <line x1="132" y1="265" x2="207" y2="265" stroke="#e66a2c" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <text x="169" y="256" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9a3412">HTTP</text>
+
+  <!-- API Gateway -> Keycloak (routed cleanly on left) -->
+  <polyline points="212,282 162,282 162,545 207,545" fill="none" stroke="#e66a2c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="162" y="420" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9a3412" transform="rotate(-90 152 420)">Auth / JWT</text>
+
+  <!-- API Gateway -> Functional Services -->
+  <line x1="368" y1="252" x2="500" y2="168" stroke="#e66a2c" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <line x1="368" y1="265" x2="498" y2="332" stroke="#e66a2c" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <polyline points="354,284 404,284 404,515 498,515" fill="none" stroke="#e66a2c" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+
+  <!-- Functional Services <-> Axon Event Bus -->
+  <line x1="692" y1="155" x2="910" y2="155" stroke="#e66a2c" stroke-width="2.2" marker-start="url(#arrow-orange)" marker-end="url(#arrow-orange)"/>
+  <text x="802" y="144" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9a3412">Commands / Events</text>
+
+  <line x1="692" y1="335" x2="910" y2="335" stroke="#e66a2c" stroke-width="2.2" marker-start="url(#arrow-orange)" marker-end="url(#arrow-orange)"/>
+  <text x="802" y="324" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9a3412">Commands / Events</text>
+
+  <!-- Connections: Dashed Blue (Discovery & Config) -->
+  <!-- API Gateway -> Discovery & Config -->
+  <line x1="290" y1="213" x2="290" y2="181" stroke="#3b66b0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <line x1="290" y1="317" x2="290" y2="349" stroke="#3b66b0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+
+  <!-- Services -> Discovery (clean collector bus above/between) -->
+  <line x1="518" y1="125" x2="372" y2="125" stroke="#3b66b0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <polyline points="520,308 446,308 446,142 364,142" fill="none" stroke="#3b66b0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <polyline points="520,486 432,486 432,158 354,158" fill="none" stroke="#3b66b0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+
+  <!-- Services -> Config (clean collector bus into Config right side) -->
+  <polyline points="518,185 462,185 462,390 364,390" fill="none" stroke="#3b66b0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <polyline points="516,365 474,365 474,405 372,405" fill="none" stroke="#3b66b0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+  <polyline points="516,535 462,535 462,422 364,422" fill="none" stroke="#3b66b0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+
+  <!-- Connections: Dashed Purple (MCP Read Queries) -->
+  <polyline points="688,515 748,515 748,195 670,195" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+  <polyline points="748,370 672,370" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+  <rect x="754" y="428" width="98" height="24" rx="4" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="803" y="444" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">MCP (Read)</text>
+
+  <!-- Legend -->
+  <g transform="translate(150, 632)">
+    <rect x="0" y="0" width="820" height="40" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <!-- Item 1 -->
+    <line x1="22" y1="20" x2="64" y2="20" stroke="#e66a2c" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+    <text x="74" y="24" font-size="12" fill="#334155">Requêtes REST / HTTP &amp; Événements Axon</text>
+    <!-- Item 2 -->
+    <line x1="342" y1="20" x2="384" y2="20" stroke="#3b66b0" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-blue)"/>
+    <text x="394" y="24" font-size="12" fill="#334155">Enregistrement Eureka &amp; Config</text>
+    <!-- Item 3 -->
+    <line x1="608" y1="20" x2="650" y2="20" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arrow-purple)"/>
+    <text x="660" y="24" font-size="12" fill="#334155">Requêtes MCP (Lecture)</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+flowchart LR
+    UI["Web / Mobile UI\n(React)"]
+
+    subgraph Tech["Services Techniques (Spring Cloud & Sécurité)"]
+        direction TB
+        Discovery{{"Discovery Service\n(Eureka Server)"}}
+        Gateway{{"API Gateway\n(Spring Cloud Gateway)"}}
+        Config{{"Config Service\n(Spring Cloud Config)"}}
+        Keycloak{{"Keycloak / OAuth2\n(Sécurité)"}}
+    end
+
+    subgraph Func["Microservices Fonctionnels"]
+        direction TB
+        Beneficiary{{"Beneficiary Service\nCQRS / ES\n[(H2 / PostgreSQL)]"}}
+        Transfer{{"Transfer Service\nCQRS / ES\n[(H2 / PostgreSQL)]"}}
+        Chatbot{{"Chat-Bot Service\n(AI Agent / MCP)"}}
+    end
+
+    subgraph Axon["Infrastructure Événementielle"]
+        direction TB
+        AxonBus[("Axon Server\nEvent Bus & Event Store")]
+    end
+
+    UI -->|REST / HTTP| Gateway
+    Gateway -->|REST| Beneficiary
+    Gateway -->|REST| Transfer
+    Gateway -->|REST| Chatbot
+    Gateway -->|Auth / JWT| Keycloak
+
+    Gateway -.->|Discovery| Discovery
+    Beneficiary -.->|Register| Discovery
+    Transfer -.->|Register| Discovery
+    Chatbot -.->|Register| Discovery
+
+    Gateway -.->|Config| Config
+    Beneficiary -.->|Config| Config
+    Transfer -.->|Config| Config
+    Chatbot -.->|Config| Config
+
+    Beneficiary <-->|gRPC / Events| AxonBus
+    Transfer <-->|gRPC / Events| AxonBus
+
+    Chatbot -.->|MCP Read| Beneficiary
+    Chatbot -.->|MCP Read| Transfer

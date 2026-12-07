@@ -1,0 +1,123 @@
+@startuml
+title Diagramme de Classe Global — Microservices Bancaires (CQRS / ES & MCP)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "beneficiary-service (CQRS / Event Sourcing)" #FFF7ED {
+  enum BeneficiaryType {
+    PHYSIQUE
+    MORALE
+  }
+
+  class Beneficiary <<Entity / Read>> {
+    - id: String
+    - nom: String
+    - prenom: String
+    - rib: String
+    - type: BeneficiaryType
+  }
+
+  class BeneficiaryAggregate <<Aggregate / Write>> {
+    - id: String
+    - nom: String
+    - prenom: String
+    - rib: String
+    - type: BeneficiaryType
+    + handle(CreateBeneficiaryCommand)
+    - validateRib(rib: String): boolean
+    + on(BeneficiaryCreatedEvent)
+  }
+
+  class CreateBeneficiaryCommand <<Command>> {
+    + id: String
+    + nom: String
+    + prenom: String
+    + rib: String
+    + type: BeneficiaryType
+  }
+
+  class BeneficiaryCreatedEvent <<Event>> {
+    + id: String
+    + nom: String
+    + prenom: String
+    + rib: String
+    + type: BeneficiaryType
+  }
+
+  Beneficiary --> BeneficiaryType
+  BeneficiaryAggregate ..> Beneficiary : <<Axon Projection>>
+  BeneficiaryAggregate ..> CreateBeneficiaryCommand
+  BeneficiaryAggregate ..> BeneficiaryCreatedEvent
+}
+
+package "transfer-service (CQRS / Event Sourcing)" #EFF6FF {
+  enum TransferType {
+    NORMAL
+    INSTANTANE
+  }
+
+  enum TransferStatus {
+    PENDING
+    EXECUTED
+    REJECTED
+    CANCELED
+  }
+
+  class Transfer <<Entity / Read>> {
+    - id: String
+    - beneficiaryId: String
+    - sourceRib: String
+    - montant: BigDecimal
+    - description: String
+    - date: LocalDateTime
+    - type: TransferType
+    - etat: TransferStatus
+  }
+
+  class TransferAggregate <<Aggregate / Write>> {
+    - id: String
+    - beneficiaryId: String
+    - sourceRib: String
+    - montant: BigDecimal
+    - type: TransferType
+    - etat: TransferStatus
+    + handle(CreateTransferCommand)
+    + handle(UpdateTransferStatusCommand)
+    - checkBalance(rib, montant): boolean
+    + on(TransferCreatedEvent)
+    + on(TransferStatusUpdatedEvent)
+  }
+
+  class CreateTransferCommand <<Command>>
+  class UpdateTransferStatusCommand <<Command>>
+  class TransferCreatedEvent <<Event>>
+  class TransferStatusUpdatedEvent <<Event>>
+
+  Transfer --> TransferType
+  Transfer --> TransferStatus
+  TransferAggregate ..> Transfer : <<Axon Projection>>
+  TransferAggregate ..> CreateTransferCommand
+  TransferAggregate ..> UpdateTransferStatusCommand
+  TransferAggregate ..> TransferCreatedEvent
+  TransferAggregate ..> TransferStatusUpdatedEvent
+}
+
+package "chat-bot-service (AI & MCP)" #F5F3FF {
+  class ChatBotAgent <<Service>> {
+    - mcpClient: BankingMcpClient
+    + ask(question: String): String
+  }
+
+  class BankingMcpClient <<MCP Tools>> {
+    + getBeneficiaries(): List<Beneficiary>
+    + getTransfers(): List<Transfer>
+    + getTransfersByBeneficiary(id): List<Transfer>
+  }
+
+  ChatBotAgent --> BankingMcpClient
+}
+
+Transfer "*" ..> "1" Beneficiary : beneficiaryId
+BankingMcpClient ..> Beneficiary : <<MCP Read>>
+BankingMcpClient ..> Transfer : <<MCP Read>>
+@enduml
