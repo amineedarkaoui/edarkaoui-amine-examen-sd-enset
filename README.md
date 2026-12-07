@@ -13,6 +13,7 @@
 - [Question 2 — Architecture technique et diagramme de classe global](#question-2--architecture-technique-et-diagramme-de-classe-global)
   - [2.1 Architecture technique](#21-architecture-technique)
   - [2.2 Diagramme de classe global](#22-diagramme-de-classe-global)
+- [Question 3 — Service de gestion des bénéficiaires (`beneficiary-service`)](#question-3--service-de-gestion-des-bénéficiaires-beneficiary-service)
 
 ---
 
@@ -51,3 +52,40 @@ Source éditable : [diagramme-classes-global.puml](docs/diagrams/diagramme-class
 - **Séparation CQRS / Event Sourcing :** Chaque microservice métier sépare le modèle d'écriture (`BeneficiaryAggregate`, `TransferAggregate`) qui valide les règles métier et émet des événements immuables, du modèle de lecture (`Beneficiary`, `Transfer`) mis à jour par projection Axon.
 - **Découplage inter-services :** `Transfer` référence `Beneficiary` uniquement via son identifiant logique `beneficiaryId`.
 - **Intégration MCP :** `chat-bot-service` expose un agent (`ChatBotAgent`) qui consomme exclusivement les endpoints de lecture via `BankingMcpClient`.
+
+---
+
+## Question 3 — Service de gestion des bénéficiaires (`beneficiary-service`)
+
+### 3.1 Conception CQRS & Event Sourcing
+
+Le module [`beneficiary-service`](beneficiary-service/pom.xml) implémente la gestion des bénéficiaires selon les patterns **CQRS** et **Event Sourcing** avec **Axon Framework** et **Axon Server** (port `8081`, base H2 en mémoire pour la lecture) :
+
+- **Côté Commande (Write) :** `BeneficiaryCommandController` envoie `CreateBeneficiaryCommand` via `CommandGateway`. L'agrégat `BeneficiaryAggregate` vérifie la présence des champs obligatoires ainsi que la validité du RIB via la méthode privée `isValidRib(String rib)` (simulant le service REST de validation : 24 chiffres et préfixe différent de `000`), puis applique `BeneficiaryCreatedEvent`.
+- **Côté Requête (Read) :** `BeneficiaryEventHandler` écoute `BeneficiaryCreatedEvent` et projette l'entité `Beneficiary` (`PHYSIQUE` ou `MORALE`) dans H2 via `BeneficiaryRepository`. `BeneficiaryQueryController` interroge `BeneficiaryQueryHandler` via `QueryGateway`.
+
+### 3.2 Endpoints REST
+
+| Méthode | Endpoint | Description | Code attendu |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/commands/beneficiaries` | Créer un bénéficiaire après validation du RIB | `201 Created` / `400 Bad Request` |
+| `GET` | `/queries/beneficiaries` | Lister tous les bénéficiaires | `200 OK` |
+| `GET` | `/queries/beneficiaries/{id}` | Consulter un bénéficiaire par son identifiant | `200 OK` / `404 Not Found` |
+
+### 3.3 Tests et validation
+
+![Création d'un bénéficiaire valide](docs/screenshots/q3-create-beneficiary-success.png)
+
+*Figure 3.1 — Création réussie d'un bénéficiaire via `POST /commands/beneficiaries` (`201 Created`).*
+
+![Rejet d'un RIB invalide](docs/screenshots/q3-create-beneficiary-invalid-rib.png)
+
+*Figure 3.2 — Validation métier : rejet de la commande lorsque le RIB est invalide (`400 Bad Request`).*
+
+![Consultation des bénéficiaires](docs/screenshots/q3-query-beneficiaries.png)
+
+*Figure 3.3 — Projection côté lecture retournant la liste des bénéficiaires enregistrés (`GET /queries/beneficiaries`).*
+
+![Événements dans Axon Server](docs/screenshots/q3-axon-server-events.png)
+
+*Figure 3.4 — Visualisation des événements `BeneficiaryCreatedEvent` dans l'Event Store d'Axon Server.*

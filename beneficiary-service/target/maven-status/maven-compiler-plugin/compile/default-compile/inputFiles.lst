@@ -1,0 +1,15 @@
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/BeneficiaryServiceApplication.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/command/aggregate/BeneficiaryAggregate.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/command/controller/BeneficiaryCommandController.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/common/commands/CreateBeneficiaryCommand.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/common/dtos/CreateBeneficiaryRequest.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/common/enums/BeneficiaryType.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/common/events/BeneficiaryCreatedEvent.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/common/exception/GlobalExceptionHandler.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/common/queries/GetAllBeneficiariesQuery.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/common/queries/GetBeneficiaryByIdQuery.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/query/controller/BeneficiaryQueryController.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/query/entity/Beneficiary.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/query/repository/BeneficiaryRepository.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/query/service/BeneficiaryEventHandler.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/beneficiary-service/src/main/java/ma/enset/banking/beneficiary/query/service/BeneficiaryQueryHandler.java
