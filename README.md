@@ -17,6 +17,7 @@
 - [Question 4 — Service de gestion des virements (`transfer-service`)](#question-4--service-de-gestion-des-virements-transfer-service)
 - [Question 5 — Assistant conversationnel (`chat-bot-service` & MCP)](#question-5--assistant-conversationnel-chat-bot-service--mcp)
 - [Question 6 — Services techniques (`discovery-service`, `config-service`, `gateway-service`)](#question-6--services-techniques-discovery-service-config-service-gateway-service)
+- [Question 7 — Interface web (`frontend` React)](#question-7--interface-web-frontend-react)
 
 ---
 
@@ -205,3 +206,29 @@ Les trois services techniques assurent la découverte dynamique, la configuratio
 ![Routage via API Gateway](docs/screenshots/q6-gateway-routing.png)
 
 *Figure 6.3 — Accès aux données métier via la passerelle API réactive (`http://localhost:8880/queries/beneficiaries`).*
+
+---
+
+## Question 7 — Interface web (`frontend` React)
+
+### 7.1 Intégration avec la passerelle API
+
+L'interface web minimaliste développée avec **React** et **Vite** ([frontend/package.json](frontend/package.json)) consomme l'ensemble des microservices exclusivement via la passerelle API `gateway-service` (`http://localhost:8880`) à travers trois vues simples :
+
+- **Bénéficiaires :** création (avec retour visuel de la validation du RIB) et tableau de consultation.
+- **Virements :** création d'un virement vers un bénéficiaire, affichage des états (`PENDING`, `EXECUTED`, `REJECTED`, `CANCELED`) et boutons d'action sur les virements en attente.
+- **Assistant IA (MCP) :** interface de messagerie connectée à `chat-bot-service` via `/chat`.
+
+### 7.2 Tests et validation
+
+![Interface React — Bénéficiaires](docs/screenshots/q7-ui-beneficiaries.png)
+
+*Figure 7.1 — Onglet Bénéficiaires de l'interface web React.*
+
+![Interface React — Virements](docs/screenshots/q7-ui-transfers.png)
+
+*Figure 7.2 — Onglet Virements avec création et transitions d'état depuis l'interface web.*
+
+![Interface React — Assistant IA MCP](docs/screenshots/q7-ui-chatbot.png)
+
+*Figure 7.3 — Onglet Assistant IA (MCP) répondant aux questions bancaires depuis l'interface web.*
