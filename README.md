@@ -16,6 +16,7 @@
 - [Question 3 — Service de gestion des bénéficiaires (`beneficiary-service`)](#question-3--service-de-gestion-des-bénéficiaires-beneficiary-service)
 - [Question 4 — Service de gestion des virements (`transfer-service`)](#question-4--service-de-gestion-des-virements-transfer-service)
 - [Question 5 — Assistant conversationnel (`chat-bot-service` & MCP)](#question-5--assistant-conversationnel-chat-bot-service--mcp)
+- [Question 6 — Services techniques (`discovery-service`, `config-service`, `gateway-service`)](#question-6--services-techniques-discovery-service-config-service-gateway-service)
 
 ---
 
@@ -170,3 +171,37 @@ L'assistant conversationnel [`chat-bot-service`](chat-bot-service/pom.xml) (port
 ![Consultation des virements via le chatbot](docs/screenshots/q5-chatbot-transfers.png)
 
 *Figure 5.3 — Réponse de l'assistant conversationnel interrogeant `transfer-service` via MCP.*
+
+---
+
+## Question 6 — Services techniques (`discovery-service`, `config-service`, `gateway-service`)
+
+### 6.1 Architecture d'infrastructure Spring Cloud
+
+Les trois services techniques assurent la découverte dynamique, la configuration centralisée et le routage réactif des microservices :
+
+- **`discovery-service` (`8761`) :** Serveur Eureka (`@EnableEurekaServer`) centralisant l'enregistrement de tous les microservices (`BENEFICIARY-SERVICE`, `TRANSFER-SERVICE`, `CHAT-BOT-SERVICE`, `CONFIG-SERVICE`, `GATEWAY-SERVICE`).
+- **`config-service` (`8888`) :** Serveur Spring Cloud Config (`@EnableConfigServer`, profil `native` sur `classpath:/config-repo`) distribuant les propriétés partagées et spécifiques à chaque microservice.
+- **`gateway-service` (`8880`) :** Passerelle réactive Spring Cloud Gateway avec équilibrage de charge (`lb://`), CORS global et routage dynamique via Eureka. *(Port `8880` retenu pour éviter tout conflit avec Jenkins sur `8080`.)*
+
+### 6.2 Table de routage de la passerelle
+
+| Route ID | URI cible | Prédicats de chemin |
+| :--- | :--- | :--- |
+| `beneficiary-service` | `lb://beneficiary-service` | `/commands/beneficiaries/**`, `/queries/beneficiaries/**` |
+| `transfer-service` | `lb://transfer-service` | `/commands/transfers/**`, `/queries/transfers/**` |
+| `chat-bot-service` | `lb://chat-bot-service` | `/chat`, `/chat/**` |
+
+### 6.3 Tests et validation
+
+![Tableau de bord Eureka](docs/screenshots/q6-eureka-dashboard.png)
+
+*Figure 6.1 — Tableau de bord Eureka (`http://localhost:8761`) affichant les microservices enregistrés.*
+
+![Configuration centralisée via Config Service](docs/screenshots/q6-config-service-response.png)
+
+*Figure 6.2 — Réponse JSON de `config-service` pour `beneficiary-service` (`http://localhost:8888/beneficiary-service/default`).*
+
+![Routage via API Gateway](docs/screenshots/q6-gateway-routing.png)
+
+*Figure 6.3 — Accès aux données métier via la passerelle API réactive (`http://localhost:8880/queries/beneficiaries`).*

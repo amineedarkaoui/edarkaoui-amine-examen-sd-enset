@@ -1,0 +1,44 @@
+server:
+  port: 8880
+
+spring:
+  application:
+    name: gateway-service
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: beneficiary-service
+          uri: lb://beneficiary-service
+          predicates:
+            - Path=/commands/beneficiaries/**, /queries/beneficiaries/**
+        - id: transfer-service
+          uri: lb://transfer-service
+          predicates:
+            - Path=/commands/transfers/**, /queries/transfers/**
+        - id: chat-bot-service
+          uri: lb://chat-bot-service
+          predicates:
+            - Path=/chat, /chat/**
+
+eureka:
+  client:
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
