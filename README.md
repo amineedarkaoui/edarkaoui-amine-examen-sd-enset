@@ -1,10 +1,29 @@
+<div align="center">
+
+<img src="docs/images/ENSET-logo.webp" alt="ENSET Mohammedia" width="220" />
+
+### Université Hassan II de Casablanca — ENSET Mohammedia
+
+**Module :** Systèmes Distribués et DevOps
+
+---
+
 # Examen Systèmes Distribués Agentiques
 
-| Champ | Détails |
+*Preuve de concept (POC) bancaire : microservices CQRS / Event Sourcing, assistant IA (MCP), pipeline DevOps & sécurité distribuée Keycloak*
+
+<br />
+
+| | |
 | :--- | :--- |
 | **Réalisé par** | Amine Edarkaoui |
 | **Filière** | II-BDCC 3 |
-| **Objet** | Preuve de concept (POC) bancaire : gestion des bénéficiaires, virements (CQRS & Event Sourcing) et assistant conversationnel (MCP) |
+| **Module** | Systèmes Distribués et DevOps |
+| **Établissement** | ENSET Mohammedia |
+
+</div>
+
+<div style="page-break-after: always;"></div>
 
 ---
 
