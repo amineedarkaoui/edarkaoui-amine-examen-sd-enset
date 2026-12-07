@@ -14,6 +14,7 @@
   - [2.1 Architecture technique](#21-architecture-technique)
   - [2.2 Diagramme de classe global](#22-diagramme-de-classe-global)
 - [Question 3 — Service de gestion des bénéficiaires (`beneficiary-service`)](#question-3--service-de-gestion-des-bénéficiaires-beneficiary-service)
+- [Question 4 — Service de gestion des virements (`transfer-service`)](#question-4--service-de-gestion-des-virements-transfer-service)
 
 ---
 
@@ -89,3 +90,48 @@ Le module [`beneficiary-service`](beneficiary-service/pom.xml) implémente la ge
 ![Événements dans Axon Server](docs/screenshots/q3-axon-server-events.png)
 
 *Figure 3.4 — Visualisation des événements `BeneficiaryCreatedEvent` dans l'Event Store d'Axon Server.*
+
+---
+
+## Question 4 — Service de gestion des virements (`transfer-service`)
+
+### 4.1 Conception CQRS, Event Sourcing et règles métier
+
+Le module [`transfer-service`](transfer-service/pom.xml) gère le cycle de vie des virements (`NORMAL` ou `INSTANTANE`) sur le port `8082` avec Axon Server et une base H2 pour les projections :
+
+- **Validation à la création (`CreateTransferCommand`) :** le montant doit être strictement supérieur à `100 DH`, et le solde du compte source est vérifié via la méthode privée `hasSufficientBalance` (plafond simulé à `10 000 DH`). Tout virement valide est initialisé à l'état `PENDING` via `TransferCreatedEvent`.
+- **Transitions d'état (`UpdateTransferStatusCommand`) :** l'agrégat `TransferAggregate` applique `TransferStatusUpdatedEvent` uniquement pour les transitions autorisées :
+  - `PENDING` → `EXECUTED`, `REJECTED` ou `CANCELED`.
+  - Les états `EXECUTED`, `REJECTED` et `CANCELED` sont terminaux : toute transition ultérieure est rejetée.
+
+### 4.2 Endpoints REST
+
+| Méthode | Endpoint | Description | Code attendu |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/commands/transfers` | Créer un virement (`PENDING`) avec validation métier | `201 Created` / `400 Bad Request` |
+| `PUT` | `/commands/transfers/{id}/status` | Mettre à jour l'état du virement | `200 OK` / `400 Bad Request` |
+| `GET` | `/queries/transfers` | Lister tous les virements | `200 OK` |
+| `GET` | `/queries/transfers/{id}` | Consulter un virement par identifiant | `200 OK` / `404 Not Found` |
+| `GET` | `/queries/transfers/beneficiary/{beneficiaryId}` | Lister les virements d'un bénéficiaire | `200 OK` |
+
+### 4.3 Tests et validation
+
+![Création d'un virement valide](docs/screenshots/q4-create-transfer-success.png)
+
+*Figure 4.1 — Création réussie d'un virement à l'état initial `PENDING` via `POST /commands/transfers` (`201 Created`).*
+
+![Rejet de virements invalides](docs/screenshots/q4-create-transfer-validation-errors.png)
+
+*Figure 4.2 — Validation métier : rejet d'un montant ≤ 100 DH et d'un solde insuffisant (`400 Bad Request`).*
+
+![Transition d'état autorisée vers EXECUTED](docs/screenshots/q4-transfer-status-executed.png)
+
+*Figure 4.3 — Transition d'état autorisée (`PENDING → EXECUTED`) via `PUT /commands/transfers/{id}/status` (`200 OK`).*
+
+![Rejet d'une transition d'état interdite](docs/screenshots/q4-transfer-status-invalid-transition.png)
+
+*Figure 4.4 — Rejet d'une transition interdite depuis un état terminal (`EXECUTED → CANCELED`, `400 Bad Request`).*
+
+![Consultation des virements](docs/screenshots/q4-query-transfers.png)
+
+*Figure 4.5 — Consultation des virements projetés côté lecture (`GET /queries/transfers`).*
