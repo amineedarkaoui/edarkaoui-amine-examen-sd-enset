@@ -15,6 +15,7 @@
   - [2.2 Diagramme de classe global](#22-diagramme-de-classe-global)
 - [Question 3 — Service de gestion des bénéficiaires (`beneficiary-service`)](#question-3--service-de-gestion-des-bénéficiaires-beneficiary-service)
 - [Question 4 — Service de gestion des virements (`transfer-service`)](#question-4--service-de-gestion-des-virements-transfer-service)
+- [Question 5 — Assistant conversationnel (`chat-bot-service` & MCP)](#question-5--assistant-conversationnel-chat-bot-service--mcp)
 
 ---
 
@@ -135,3 +136,37 @@ Le module [`transfer-service`](transfer-service/pom.xml) gère le cycle de vie d
 ![Consultation des virements](docs/screenshots/q4-query-transfers.png)
 
 *Figure 4.5 — Consultation des virements projetés côté lecture (`GET /queries/transfers`).*
+
+---
+
+## Question 5 — Assistant conversationnel (`chat-bot-service` & MCP)
+
+### 5.1 Intégration du protocole MCP (Model Context Protocol)
+
+L'assistant conversationnel [`chat-bot-service`](chat-bot-service/pom.xml) (port `8083`) s'appuie sur **Spring AI** (modèle OpenAI `gpt-4o-mini`) et le client **MCP** (SSE) pour interroger en lecture seule les modèles de projection des deux microservices métier :
+
+- **Serveur MCP `beneficiary-service` (`8081`) :** expose les outils `getAllBeneficiaries` et `getBeneficiaryById` via `BeneficiaryMcpTools` (interrogeant Axon `QueryGateway`).
+- **Serveur MCP `transfer-service` (`8082`) :** expose les outils `getAllTransfers`, `getTransferById` et `getTransfersByBeneficiary` via `TransferMcpTools`.
+- **Agent `BankingChatAgent` :** découvre dynamiquement les outils MCP via `ToolCallbackProvider` et les associe au `ChatClient` pour répondre aux requêtes en langage naturel.
+
+### 5.2 Endpoints REST
+
+| Méthode | Endpoint | Description | Code attendu |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/chat/tools` | Lister les outils MCP découverts sur les services métier | `200 OK` |
+| `POST` | `/chat` | Poser une question en langage naturel (`{"question": "..."}`) | `200 OK` |
+| `GET` | `/chat?question=...` | Poser une question en paramètre de requête | `200 OK` |
+
+### 5.3 Tests et validation
+
+![Découverte des outils MCP](docs/screenshots/q5-mcp-tools-discovery.png)
+
+*Figure 5.1 — Liste des outils MCP découverts dynamiquement via `GET /chat/tools`.*
+
+![Consultation des bénéficiaires via le chatbot](docs/screenshots/q5-chatbot-beneficiaries.png)
+
+*Figure 5.2 — Réponse de l'assistant conversationnel interrogeant `beneficiary-service` via MCP.*
+
+![Consultation des virements via le chatbot](docs/screenshots/q5-chatbot-transfers.png)
+
+*Figure 5.3 — Réponse de l'assistant conversationnel interrogeant `transfer-service` via MCP.*

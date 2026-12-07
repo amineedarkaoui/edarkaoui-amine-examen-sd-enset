@@ -15,6 +15,8 @@
 /home/aminee/Documents/School/Microservices/mock-exam/output/transfer-service/src/main/java/ma/enset/banking/transfer/common/queries/GetTransfersByBeneficiaryQuery.java
 /home/aminee/Documents/School/Microservices/mock-exam/output/transfer-service/src/main/java/ma/enset/banking/transfer/query/controller/TransferQueryController.java
 /home/aminee/Documents/School/Microservices/mock-exam/output/transfer-service/src/main/java/ma/enset/banking/transfer/query/entity/Transfer.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/transfer-service/src/main/java/ma/enset/banking/transfer/query/mcp/McpConfig.java
+/home/aminee/Documents/School/Microservices/mock-exam/output/transfer-service/src/main/java/ma/enset/banking/transfer/query/mcp/TransferMcpTools.java
 /home/aminee/Documents/School/Microservices/mock-exam/output/transfer-service/src/main/java/ma/enset/banking/transfer/query/repository/TransferRepository.java
 /home/aminee/Documents/School/Microservices/mock-exam/output/transfer-service/src/main/java/ma/enset/banking/transfer/query/service/TransferEventHandler.java
 /home/aminee/Documents/School/Microservices/mock-exam/output/transfer-service/src/main/java/ma/enset/banking/transfer/query/service/TransferQueryHandler.java

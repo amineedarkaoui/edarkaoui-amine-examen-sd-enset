@@ -19,12 +19,14 @@
     <modules>
         <module>beneficiary-service</module>
         <module>transfer-service</module>
+        <module>chat-bot-service</module>
     </modules>
 
     <properties>
         <java.version>21</java.version>
         <spring-cloud.version>2023.0.3</spring-cloud.version>
         <axon.version>4.10.3</axon.version>
+        <spring-ai.version>1.0.0</spring-ai.version>
         <springdoc.version>2.6.0</springdoc.version>
     </properties>
 
@@ -41,6 +43,13 @@
                 <groupId>org.axonframework</groupId>
                 <artifactId>axon-bom</artifactId>
                 <version>${axon.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
