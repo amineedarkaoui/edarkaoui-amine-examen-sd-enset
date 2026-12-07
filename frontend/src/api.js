@@ -1,10 +1,15 @@
+import keycloak from './keycloak.js';
+
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8880';
 
 async function request(path, options = {}) {
-  const res = await fetch(`${API_BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options,
-  });
+  const headers = { 'Content-Type': 'application/json', ...options.headers };
+  if (keycloak.authenticated) {
+    await keycloak.updateToken(30).catch(() => keycloak.login());
+    headers.Authorization = `Bearer ${keycloak.token}`;
+  }
+
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || data.message || `Erreur HTTP ${res.status}`);

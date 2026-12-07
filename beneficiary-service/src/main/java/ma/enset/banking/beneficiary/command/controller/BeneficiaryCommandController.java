@@ -5,6 +5,7 @@ import ma.enset.banking.beneficiary.common.dtos.CreateBeneficiaryRequest;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,6 +25,7 @@ public class BeneficiaryCommandController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     public ResponseEntity<Map<String, String>> createBeneficiary(@RequestBody CreateBeneficiaryRequest request) {
         String id = UUID.randomUUID().toString();
         commandGateway.sendAndWait(new CreateBeneficiaryCommand(

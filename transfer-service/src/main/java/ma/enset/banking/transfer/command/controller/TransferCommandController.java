@@ -8,6 +8,7 @@ import ma.enset.banking.transfer.common.enums.TransferStatus;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -24,6 +25,7 @@ public class TransferCommandController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     public ResponseEntity<Map<String, String>> createTransfer(@RequestBody CreateTransferRequest request) {
         String id = UUID.randomUUID().toString();
         commandGateway.sendAndWait(new CreateTransferCommand(
@@ -42,6 +44,7 @@ public class TransferCommandController {
     }
 
     @PutMapping("/{id}/status")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Map<String, String>> updateStatus(
             @PathVariable String id,
             @RequestBody UpdateTransferStatusRequest request) {

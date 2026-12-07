@@ -19,6 +19,7 @@
 - [Question 6 — Services techniques (`discovery-service`, `config-service`, `gateway-service`)](#question-6--services-techniques-discovery-service-config-service-gateway-service)
 - [Question 7 — Interface web (`frontend` React)](#question-7--interface-web-frontend-react)
 - [Question 8 — Pipeline DevOps (Docker, Docker Compose & CI/CD)](#question-8--pipeline-devops-docker-docker-compose--cicd)
+- [Question 9 — Solution de sécurité distribuée (Keycloak, OAuth2 / OIDC & RBAC)](#question-9--solution-de-sécurité-distribuée-keycloak-oauth2--oidc--rbac)
 
 ---
 
@@ -265,3 +266,53 @@ Source éditable : [pipeline-devops.mmd](docs/diagrams/pipeline-devops.mmd)
 ![Pipeline GitHub Actions](docs/screenshots/q8-ci-cd-pipeline.png)
 
 *Figure 8.3 — Exécution des étapes du pipeline CI/CD dans GitHub Actions.*
+
+---
+
+## Question 9 — Solution de sécurité distribuée (Keycloak, OAuth2 / OIDC & RBAC)
+
+### 9.1 Architecture de sécurité
+
+![Architecture de sécurité distribuée](docs/diagrams/architecture-securite.svg)
+
+*Figure 9.1 — Architecture de sécurité distribuée basée sur Keycloak (OAuth2 / OIDC), validation JWT sans état et contrôle d'accès RBAC.*
+
+Source éditable : [architecture-securite.mmd](docs/diagrams/architecture-securite.mmd)
+
+### 9.2 Mécanismes implémentés
+
+1. **Authentification centralisée (Keycloak / OpenID Connect) :**
+   - Déploiement de Keycloak (`quay.io/keycloak/keycloak:26.0`, port `8180`) avec import automatique du royaume [`banking-realm.json`](keycloak/banking-realm.json).
+   - Client public `banking-frontend` intégré dans React via `keycloak-js` (`onLoad: 'check-sso'`, flux Authorization Code + PKCE).
+   - Possibilité d'activer l'authentification à deux facteurs (**2FA / TOTP** via Google Authenticator) et des politiques de mots de passe au niveau du royaume.
+2. **Contrôle d'accès basé sur les rôles (RBAC & JWT) :**
+   - Chaque microservice (`beneficiary-service`, `transfer-service`, `chat-bot-service`) et la passerelle (`gateway-service`) agissent en tant que **OAuth2 Resource Server** sans état (`SessionCreationPolicy.STATELESS`) en vérifiant la signature RSA des jetons JWT via l'endpoint JWKS de Keycloak.
+   - `JwtAuthConverter` extrait les rôles du claim `realm_access.roles` (`USER`, `ADMIN`) pour alimenter `@PreAuthorize` :
+     - `USER` et `ADMIN` : consultation et création des bénéficiaires, création de virements, utilisation de l'assistant IA.
+     - `ADMIN` uniquement : modification d'état des virements (`PUT /commands/transfers/{id}/status`).
+3. **Protection des communications inter-services :**
+   - Propagation du jeton `Authorization: Bearer <JWT>` depuis le client vers `gateway-service` puis vers les services métier (et via `RequestInterceptor` pour d'éventuels appels synchrones OpenFeign).
+   - Authentification machine-à-machine (`grant_type=client_credentials`) prévue pour les appels techniques sans contexte utilisateur.
+   - Isolation des services internes dans le réseau Docker privé `banking-net` et chiffrement TLS (`HTTPS`) recommandé en production.
+
+### 9.3 Validation et tests de sécurité
+
+![Configuration du royaume Keycloak](docs/screenshots/q9-keycloak-realm.png)
+
+*Figure 9.2 — Royaume `banking-realm` dans Keycloak avec les rôles (`USER`, `ADMIN`) et utilisateurs configurés.*
+
+![Rejet sans jeton JWT (401 Unauthorized)](docs/screenshots/q9-rbac-401-unauthorized.png)
+
+*Figure 9.3 — Rejet d'une requête non authentifiée vers `gateway-service` (`401 Unauthorized`).*
+
+![Accès autorisé avec rôle USER (200 OK)](docs/screenshots/q9-rbac-200-authorized.png)
+
+*Figure 9.4 — Accès autorisé à la lecture avec un jeton JWT valide portant le rôle `USER` (`200 OK`).*
+
+![Refus RBAC rôle insuffisant (403 Forbidden)](docs/screenshots/q9-rbac-403-forbidden.png)
+
+*Figure 9.5 — Contrôle d'accès RBAC : refus de modification d'état pour le rôle `USER` (`403 Forbidden`, réservé à `ADMIN`).*
+
+![Authentification Keycloak dans l'interface React](docs/screenshots/q9-ui-keycloak-login.png)
+
+*Figure 9.6 — Interface web React authentifiée via Keycloak affichant l'utilisateur connecté et ses rôles.*

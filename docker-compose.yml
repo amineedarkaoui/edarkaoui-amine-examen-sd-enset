@@ -2,9 +2,28 @@ services:
   axon-server:
     image: axoniq/axonserver:latest
     container_name: banking-axon-server
+    hostname: axon-server
     ports:
       - "8024:8024"
       - "8124:8124"
+    environment:
+      - AXONIQ_AXONSERVER_NAME=axon-server
+      - AXONIQ_AXONSERVER_HOSTNAME=axon-server
+      - AXONIQ_AXONSERVER_STANDALONE=true
+    networks:
+      - banking-net
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: banking-keycloak
+    command: start-dev --import-realm
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
     networks:
       - banking-net
 
@@ -38,11 +57,13 @@ services:
       - axon-server
       - discovery-service
       - config-service
+      - keycloak
     environment:
       - AXON_AXONSERVER_SERVERS=axon-server:8124
       - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
       - EUREKA_URI=http://discovery-service:8761/eureka/
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+      - KEYCLOAK_JWK_URI=http://keycloak:8080/realms/banking-realm/protocol/openid-connect/certs
     networks:
       - banking-net
 
@@ -55,11 +76,13 @@ services:
       - axon-server
       - discovery-service
       - config-service
+      - keycloak
     environment:
       - AXON_AXONSERVER_SERVERS=axon-server:8124
       - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
       - EUREKA_URI=http://discovery-service:8761/eureka/
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+      - KEYCLOAK_JWK_URI=http://keycloak:8080/realms/banking-realm/protocol/openid-connect/certs
     networks:
       - banking-net
 
@@ -73,14 +96,18 @@ services:
       - config-service
       - beneficiary-service
       - transfer-service
+      - keycloak
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
+      - OPENAI_KEY=${OPENAI_KEY:-}
       - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
       - EUREKA_URI=http://discovery-service:8761/eureka/
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
       - SPRING_AI_MCP_CLIENT_SSE_CONNECTIONS_BENEFICIARY_SERVICE_URL=http://beneficiary-service:8081
       - SPRING_AI_MCP_CLIENT_SSE_CONNECTIONS_TRANSFER_SERVICE_URL=http://transfer-service:8082
+      - KEYCLOAK_JWK_URI=http://keycloak:8080/realms/banking-realm/protocol/openid-connect/certs
     networks:
       - banking-net
 
@@ -92,10 +119,12 @@ services:
     depends_on:
       - discovery-service
       - config-service
+      - keycloak
     environment:
       - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
       - EUREKA_URI=http://discovery-service:8761/eureka/
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+      - KEYCLOAK_JWK_URI=http://keycloak:8080/realms/banking-realm/protocol/openid-connect/certs
     networks:
       - banking-net
 
@@ -109,6 +138,7 @@ services:
       - "5173:80"
     depends_on:
       - gateway-service
+      - keycloak
     networks:
       - banking-net
 

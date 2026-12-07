@@ -79,6 +79,8 @@ jobs:
           name: backend-jars
 
       - name: Automated deployment
+        env:
+          OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
         run: |
           echo "Deploying banking microservices stack with Docker Compose..."
           docker compose up -d --build

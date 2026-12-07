@@ -6,6 +6,7 @@ import ma.enset.banking.transfer.common.queries.GetTransfersByBeneficiaryQuery;
 import ma.enset.banking.transfer.query.entity.Transfer;
 import org.axonframework.messaging.responsetypes.ResponseTypes;
 import org.axonframework.queryhandling.QueryGateway;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,6 +25,7 @@ public class TransferQueryController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     public List<Transfer> getAllTransfers() {
         Transfer[] result = queryGateway.query(
                 new GetAllTransfersQuery(),
@@ -33,6 +35,7 @@ public class TransferQueryController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     public Transfer getTransferById(@PathVariable String id) {
         return queryGateway.query(
                 new GetTransferByIdQuery(id),
@@ -41,6 +44,7 @@ public class TransferQueryController {
     }
 
     @GetMapping("/beneficiary/{beneficiaryId}")
+    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     public List<Transfer> getTransfersByBeneficiary(@PathVariable String beneficiaryId) {
         Transfer[] result = queryGateway.query(
                 new GetTransfersByBeneficiaryQuery(beneficiaryId),

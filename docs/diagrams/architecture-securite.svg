@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="1120" height="480" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sec-shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+    <marker id="sec-arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="sec-arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="sec-arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c"/>
+    </marker>
+    <marker id="sec-arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="480" fill="#ffffff"/>
+  <text x="560" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">Architecture de Sécurité Distribuée — Keycloak, OAuth2 / OIDC &amp; RBAC</text>
+
+  <!-- Isolated Network Zone -->
+  <rect x="640" y="64" width="450" height="350" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="865" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Zone Réseau Privée Docker (banking-net)</text>
+
+  <!-- React UI -->
+  <g filter="url(#sec-shadow)">
+    <rect x="35" y="210" width="185" height="105" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+    <text x="127" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">React UI</text>
+    <text x="127" y="266" text-anchor="middle" font-size="11.5" fill="#475569">keycloak-js (Public Client)</text>
+    <text x="127" y="286" text-anchor="middle" font-size="11" fill="#2563eb">Authorization: Bearer JWT</text>
+  </g>
+
+  <!-- Keycloak IAM -->
+  <g filter="url(#sec-shadow)">
+    <rect x="290" y="70" width="250" height="118" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+    <rect x="290" y="70" width="250" height="30" rx="8" fill="#2563eb"/>
+    <text x="415" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Keycloak IAM (:8180)</text>
+    <text x="415" y="118" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">Realm : banking-realm</text>
+    <text x="415" y="138" text-anchor="middle" font-size="11" fill="#334155">OIDC + JWT RSA + 2FA (TOTP)</text>
+    <text x="415" y="158" text-anchor="middle" font-size="11" fill="#334155">Rôles : USER, ADMIN | JWKS /certs</text>
+  </g>
+
+  <!-- API Gateway -->
+  <g filter="url(#sec-shadow)">
+    <rect x="330" y="260" width="230" height="115" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <rect x="330" y="260" width="230" height="30" rx="8" fill="#16a34a"/>
+    <text x="445" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">gateway-service (:8880)</text>
+    <text x="445" y="308" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">OAuth2 Resource Server</text>
+    <text x="445" y="328" text-anchor="middle" font-size="11" fill="#334155">Validation JWT (WebFlux)</text>
+    <text x="445" y="348" text-anchor="middle" font-size="11" fill="#334155">CORS + Propagation Header Bearer</text>
+  </g>
+
+  <!-- Downstream Microservices -->
+  <g filter="url(#sec-shadow)">
+    <rect x="675" y="108" width="380" height="84" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+    <text x="865" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">beneficiary-service (:8081)</text>
+    <text x="865" y="154" text-anchor="middle" font-size="11" fill="#334155">JwtAuthConverter (realm_access.roles)</text>
+    <text x="865" y="173" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">@PreAuthorize("hasAnyAuthority('USER','ADMIN')")</text>
+  </g>
+
+  <g filter="url(#sec-shadow)">
+    <rect x="675" y="210" width="380" height="88" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+    <text x="865" y="235" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">transfer-service (:8082)</text>
+    <text x="865" y="256" text-anchor="middle" font-size="11" fill="#334155">Création : USER / ADMIN</text>
+    <text x="865" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#c2410c">Changement d'état (PUT) : @PreAuthorize("hasAuthority('ADMIN')")</text>
+  </g>
+
+  <g filter="url(#sec-shadow)">
+    <rect x="675" y="315" width="380" height="82" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="865" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">chat-bot-service (:8083)</text>
+    <text x="865" y="361" text-anchor="middle" font-size="11" fill="#334155">OAuth2 JWT + MCP SSE interne (lecture seule)</text>
+    <text x="865" y="380" text-anchor="middle" font-size="11" font-weight="600" fill="#6d28d9">@PreAuthorize("hasAnyAuthority('USER','ADMIN')")</text>
+  </g>
+
+  <!-- Arrows -->
+  <!-- UI <-> Keycloak -->
+  <polyline points="127,210 127,125 286,125" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#sec-arrow-blue)"/>
+  <text x="206" y="116" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">1. Login OIDC / JWT</text>
+
+  <!-- UI -> Gateway -->
+  <line x1="220" y1="286" x2="326" y2="312" stroke="#16a34a" stroke-width="2.2" marker-end="url(#sec-arrow-green)"/>
+  <text x="268" y="318" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">2. Bearer JWT</text>
+
+  <!-- Gateway -> Keycloak (JWKS) -->
+  <line x1="445" y1="260" x2="445" y2="192" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#sec-arrow-blue)"/>
+  <text x="454" y="230" font-size="10.5" font-weight="600" fill="#1e40af">JWKS (/certs)</text>
+
+  <!-- Gateway -> Microservices (Propagate JWT) -->
+  <line x1="560" y1="300" x2="671" y2="155" stroke="#ea580c" stroke-width="2" marker-end="url(#sec-arrow-orange)"/>
+  <line x1="560" y1="312" x2="671" y2="256" stroke="#ea580c" stroke-width="2" marker-end="url(#sec-arrow-orange)"/>
+  <line x1="560" y1="326" x2="671" y2="356" stroke="#ea580c" stroke-width="2" marker-end="url(#sec-arrow-orange)"/>
+  <text x="606" y="236" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9a3412" transform="rotate(-14 606 236)">JWT Propagé</text>
+
+  <!-- Bottom Note -->
+  <rect x="35" y="428" width="1055" height="36" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="562" y="451" text-anchor="middle" font-size="11.5" fill="#334155">
+    Flux Machine-to-Machine (client_credentials) &amp; propagation JWT (FeignInterceptor / WebClient) — Chiffrement TLS (HTTPS) en production
+  </text>
+</svg>

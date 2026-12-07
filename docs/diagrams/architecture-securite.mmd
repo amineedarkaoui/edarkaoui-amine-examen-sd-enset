@@ -1,0 +1,9 @@
+flowchart LR
+    UI["React UI\n(keycloak-js)"] -->|1. Login OIDC + 2FA| KC["Keycloak IAM\n(banking-realm)\nJWT RSA + RBAC"]
+    KC -->|2. Access / Refresh JWT| UI
+    UI -->|3. Authorization: Bearer JWT| GW["API Gateway\nOAuth2 Resource Server\n(WebFlux JWT)"]
+    GW -->|4. Propagate Bearer JWT| BEN["Beneficiary Service\nJwtAuthConverter + @PreAuthorize"]
+    GW -->|4. Propagate Bearer JWT| TRF["Transfer Service\nJwtAuthConverter + @PreAuthorize"]
+    GW -->|4. Propagate Bearer JWT| BOT["Chat-Bot Service\nJwtAuthConverter + @PreAuthorize"]
+    BOT -.->|MCP SSE + Réseau banking-net| BEN
+    BOT -.->|MCP SSE + Réseau banking-net| TRF
