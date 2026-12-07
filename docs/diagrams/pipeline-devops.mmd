@@ -1,0 +1,4 @@
+flowchart LR
+    Git["1. Git Push\n(GitHub main)"] --> Build["2. Build & Test\n(Maven JDK 21 + Vite Node 20)"]
+    Build --> Docker["3. Docker Build\n(7 Images + Compose Check)"]
+    Docker --> Deploy["4. Deploy\n(Docker Compose Stack)"]

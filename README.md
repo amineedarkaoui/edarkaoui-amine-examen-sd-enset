@@ -18,6 +18,7 @@
 - [Question 5 — Assistant conversationnel (`chat-bot-service` & MCP)](#question-5--assistant-conversationnel-chat-bot-service--mcp)
 - [Question 6 — Services techniques (`discovery-service`, `config-service`, `gateway-service`)](#question-6--services-techniques-discovery-service-config-service-gateway-service)
 - [Question 7 — Interface web (`frontend` React)](#question-7--interface-web-frontend-react)
+- [Question 8 — Pipeline DevOps (Docker, Docker Compose & CI/CD)](#question-8--pipeline-devops-docker-docker-compose--cicd)
 
 ---
 
@@ -232,3 +233,35 @@ L'interface web minimaliste développée avec **React** et **Vite** ([frontend/p
 ![Interface React — Assistant IA MCP](docs/screenshots/q7-ui-chatbot.png)
 
 *Figure 7.3 — Onglet Assistant IA (MCP) répondant aux questions bancaires depuis l'interface web.*
+
+---
+
+## Question 8 — Pipeline DevOps (Docker, Docker Compose & CI/CD)
+
+### 8.1 Architecture du pipeline CI/CD
+
+![Pipeline DevOps CI/CD](docs/diagrams/pipeline-devops.svg)
+
+*Figure 8.1 — Chaîne CI/CD automatisée avec GitHub Actions et déploiement Docker Compose.*
+
+Source éditable : [pipeline-devops.mmd](docs/diagrams/pipeline-devops.mmd)
+
+### 8.2 Conteneurisation et orchestration
+
+- **Dockerfiles :** chaque microservice Spring Boot utilise l'image légère `eclipse-temurin:21-jre-alpine` ; le frontend React ([frontend/Dockerfile](frontend/Dockerfile)) utilise un build multi-étapes (`node:20-alpine` → `nginx:alpine`).
+- **Orchestration ([docker-compose.yml](docker-compose.yml)) :** déploie les 8 conteneurs (`axon-server`, `discovery-service`, `config-service`, `beneficiary-service`, `transfer-service`, `chat-bot-service`, `gateway-service`, `frontend`) sur le réseau bridge `banking-net`.
+- **Pipeline CI/CD ([ci-cd.yml](.github/workflows/ci-cd.yml)) :** automatise à chaque `push` / `pull_request` les étapes suivantes :
+  1. `build-and-test-backend` : compilation, vérification et packaging Maven (JDK 21).
+  2. `build-frontend` : installation des dépendances et build Vite/React (Node 20).
+  3. `docker-build` : validation de `docker-compose.yml` et construction des 7 images Docker.
+  4. `deploy` : déploiement automatisé de la stack via `docker compose up -d --build` sur `main` / `master`.
+
+### 8.3 Validation
+
+![État des conteneurs Docker Compose](docs/screenshots/q8-docker-compose-ps.png)
+
+*Figure 8.2 — Stack complète de conteneurs en cours d'exécution (Podman Desktop / Docker Compose).*
+
+![Pipeline GitHub Actions](docs/screenshots/q8-ci-cd-pipeline.png)
+
+*Figure 8.3 — Exécution des étapes du pipeline CI/CD dans GitHub Actions.*

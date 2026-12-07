@@ -1,0 +1,117 @@
+services:
+  axon-server:
+    image: axoniq/axonserver:latest
+    container_name: banking-axon-server
+    ports:
+      - "8024:8024"
+      - "8124:8124"
+    networks:
+      - banking-net
+
+  discovery-service:
+    build: ./discovery-service
+    container_name: banking-discovery-service
+    ports:
+      - "8761:8761"
+    networks:
+      - banking-net
+
+  config-service:
+    build: ./config-service
+    container_name: banking-config-service
+    ports:
+      - "8888:8888"
+    depends_on:
+      - discovery-service
+    environment:
+      - EUREKA_URI=http://discovery-service:8761/eureka/
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+    networks:
+      - banking-net
+
+  beneficiary-service:
+    build: ./beneficiary-service
+    container_name: banking-beneficiary-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - axon-server
+      - discovery-service
+      - config-service
+    environment:
+      - AXON_AXONSERVER_SERVERS=axon-server:8124
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
+      - EUREKA_URI=http://discovery-service:8761/eureka/
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+    networks:
+      - banking-net
+
+  transfer-service:
+    build: ./transfer-service
+    container_name: banking-transfer-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - axon-server
+      - discovery-service
+      - config-service
+    environment:
+      - AXON_AXONSERVER_SERVERS=axon-server:8124
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
+      - EUREKA_URI=http://discovery-service:8761/eureka/
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+    networks:
+      - banking-net
+
+  chat-bot-service:
+    build: ./chat-bot-service
+    container_name: banking-chat-bot-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - discovery-service
+      - config-service
+      - beneficiary-service
+      - transfer-service
+    env_file:
+      - .env
+    environment:
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
+      - EUREKA_URI=http://discovery-service:8761/eureka/
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+      - SPRING_AI_MCP_CLIENT_SSE_CONNECTIONS_BENEFICIARY_SERVICE_URL=http://beneficiary-service:8081
+      - SPRING_AI_MCP_CLIENT_SSE_CONNECTIONS_TRANSFER_SERVICE_URL=http://transfer-service:8082
+    networks:
+      - banking-net
+
+  gateway-service:
+    build: ./gateway-service
+    container_name: banking-gateway-service
+    ports:
+      - "8880:8880"
+    depends_on:
+      - discovery-service
+      - config-service
+    environment:
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
+      - EUREKA_URI=http://discovery-service:8761/eureka/
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+    networks:
+      - banking-net
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8880
+    container_name: banking-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - gateway-service
+    networks:
+      - banking-net
+
+networks:
+  banking-net:
+    driver: bridge
